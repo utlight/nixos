@@ -26,11 +26,6 @@
       recursive = true;
     };
 
-    xdg.configFile."noctalia" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/dotfiles/noctalia";
-      recursive = true;
-    };
-
     programs.libreoffice.enable = true;
     programs.nix-search-tv.enable = true;
     programs.fastfetch.enable = true;
