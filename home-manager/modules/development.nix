@@ -7,9 +7,7 @@
       nuget
       mono
       azurite
-      jetbrains.datagrip
-      jetbrains.rider
-      jetbrains.webstorm
+      jetbrains-toolbox
     ];
 
     programs.gcc.enable = true;

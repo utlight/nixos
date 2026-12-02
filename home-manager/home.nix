@@ -17,6 +17,7 @@
         bitwarden-cli
         pciutils
         protonup-qt
+        qbittorrent
       ];
     };
 
@@ -30,6 +31,7 @@
       recursive = true;
     };
 
+    programs.libreoffice.enable = true;
     programs.nix-search-tv.enable = true;
     programs.fastfetch.enable = true;
     programs.lazygit.enable = true;

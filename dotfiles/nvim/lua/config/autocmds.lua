@@ -12,10 +12,5 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("markdown-settings", { clear = true }),
   pattern = "markdown",
-  callback = function()
-    vim.opt_local.wrap = true
-    vim.opt_local.linebreak = true
-    vim.opt_local.colorcolumn = ""
-    vim.opt_local.relativenumber = false
-  end,
+  callback = function() vim.opt_local.colorcolumn = "" end,
 })

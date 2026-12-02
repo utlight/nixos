@@ -19,7 +19,6 @@
         bash-language-server
         roslyn-ls
         typescript-language-server
-        basedpyright
         sqls
         taplo
 
@@ -28,7 +27,6 @@
         stylua
         shfmt
         prettier
-        ruff
         jq
         sqruff
       ];

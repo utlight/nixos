@@ -38,8 +38,8 @@ nixpkgs is **unstable**; `stateVersion` is 26.05.
 
 ## Sensitive areas: ask first
 
-- `system/modules/networking.nix`: SoftEther VPN + static routes to work (Azure)
-  services. Don't touch routes, unless you have a better idea of managing them.
+- `system/modules/networking/`: SoftEther VPN + generated Azure service routes
+  (`_azure-routes.nix`; regenerate with `scripts/update-azure-routes.py`).
 - `system/modules/boot.nix` and the `/mnt/windows` mount (read-only ntfs3 of the
   Windows partition). It also feeds Roslyn's MSBuild paths in
   `dotfiles/nvim/lsp/roslyn_ls.lua`, so don't change the mount point or make it writable.

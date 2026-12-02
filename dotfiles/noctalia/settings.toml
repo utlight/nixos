@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 #NOTE:----------------------------------------------------BAR----------------------------------------------------------
 
@@ -11,7 +11,7 @@ font_family = "JetBrainsMono Nerd Font"
 scale = 1.1
 margin_edge = 8
 margin_ends = 16
-start = ["launcher", "workspaces"]
+start = ["launcher", "workspaces", "group:g1"]
 center = ["updates", "clock"]
 end = [
     "tray",
@@ -25,6 +25,13 @@ end = [
     "session",
 ]
 widget_spacing = 10
+
+[[bar.default.capsule_group]]
+accordion = true
+id = "g1"
+members = ["peak", "bar"]
+opacity = 0.0
+padding = 0.0
 
 #NOTE:--------------------------------------------------WIDGETS--------------------------------------------------------
 
@@ -43,6 +50,15 @@ glyph = "snowflake"
 highlight_color = "primary"
 show_count = false
 type = "dmopp/nixos-updates:updates"
+
+[widget.clipboard] 
+enabled = false
+
+[widget.bar]
+type = "coder/deepseek_usage:bar"
+
+[widget.peak]
+type = "alpzy/deepseek-peak:peak"
 
 #NOTE:-----------------------------------------------CONTROL CENTER----------------------------------------------------
 
@@ -106,6 +122,8 @@ enabled = [
     "noctalia/screen_recorder",
     "dunarand/tmux-provider",
     "dmopp/nixos-updates",
+    "alpzy/deepseek-peak",
+    "coder/deepseek_usage"
 ]
 
 [plugin_settings."noctalia/screen_recorder"]
