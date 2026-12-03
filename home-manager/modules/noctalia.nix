@@ -14,7 +14,7 @@
           font_family = "JetBrainsMono Nerd Font";
           scale = 1.1;
           margin_edge = 8;
-          margin_ends = 16;
+          margin_ends = 8;
           start = ["launcher" "workspaces" "group:g1"];
           center = ["updates" "clock"];
           end = [
@@ -93,7 +93,7 @@
           source = "builtin";
           wallpaper_scheme = "m3-content";
 
-          templates.builtin_ids = ["ghostty" "niri"];
+          templates.builtin_ids = ["ghostty" "niri" "umbriel"];
         };
 
         wallpaper.default.path = ../../dotfiles/wallpapers/pink_lake.png;
@@ -124,11 +124,15 @@
           launcher = {
             categories = false;
             layout = "simple";
+            compact = true;
           };
 
           panel = {
-            clipboard_placement = "attached";
-            launcher_placement = "attached";
+            clipboard_placement = "floating";
+            launcher_placement = "floating";
+            control_center_placement = "floating";
+            wallpaper_placement = "floating";
+            session_placement = "floating";
             open_near_click_clipboard = true;
             open_near_click_control_center = true;
             open_near_click_session = true;
@@ -179,11 +183,15 @@
           "dmopp/nixos-updates" = {
             check_flatpak = false;
             check_interval_hours = 12;
-            details_placement = "attached";
+            details_placement = "floating";
+            panel_placement = "floating";
+            details_position = "auto";
+            panel_position = "auto";
             flake_dir = "${config.home.homeDirectory}/nixos";
             update_command = "nh os build --update; echo; echo Press Enter to close...; read -r _";
           };
 
+          "alpzy/deepseek-peak".panel_placement = "floating";
           "dunarand/tmux-provider".use_tmuxp = true;
         };
 
@@ -194,7 +202,9 @@
         keybinds = {
           up = ["up" "ctrl+p"];
           down = ["down" "ctrl+n"];
-          validate = ["Return" "KP_Enter" "space" "Ctrl+y"];
+          left = ["left" "ctrl+h"];
+          right = ["right" "ctrl+l"];
+          validate = ["Return" "ctrl+y"];
         };
       };
     };

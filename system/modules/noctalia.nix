@@ -1,16 +1,27 @@
 {inputs, ...}: {
   flake.modules.nixos.base = {pkgs, ...}: {
-    imports = [inputs.noctalia.nixosModules.default];
+    imports = [inputs.noctalia.nixosModules.default inputs.umbriel.nixosModules.default];
+
+    environment.systemPackages = [pkgs.afterglow-cursors-recolored];
 
     nix.settings = {
       extra-substituters = ["https://noctalia.cachix.org"];
       extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
     };
 
+    programs.umbriel.enable = true;
     programs.noctalia = {
       enable = true;
       recommendedServices.enable = true;
       systemd.enable = true;
+    };
+
+    xdg.portal = {
+      extraPortals = [pkgs.xdg-desktop-portal-termfilechooser];
+      config.umbriel = {
+        default = ["umbriel" "gtk"];
+        "org.freedesktop.impl.portal.FileChooser" = ["termfilechooser"];
+      };
     };
 
     # Lets the conservation-mode plugin write the ideapad_acpi attribute as the user to avoid root permissions req.

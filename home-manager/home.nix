@@ -11,20 +11,17 @@
       stateVersion = "26.05";
       packages = with pkgs; [
         nerd-fonts.jetbrains-mono
-        playerctl
         teams-for-linux
         telegram-desktop
         bitwarden-cli
         pciutils
         protonup-qt
         qbittorrent
+        wl-clipboard
       ];
     };
 
-    xdg.configFile."niri" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/dotfiles/niri";
-      recursive = true;
-    };
+    services.gnome-keyring.enable = true;
 
     programs.libreoffice.enable = true;
     programs.nix-search-tv.enable = true;

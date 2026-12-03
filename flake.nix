@@ -22,6 +22,7 @@
     };
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia-plugins = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;

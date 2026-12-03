@@ -10,10 +10,9 @@
         ids = ["*"];
         settings = {
           main = {
-            leftalt = "layer(leftalt)";
             capslock = "overload(capslock, esc)";
           };
-          "leftalt:A" = {
+          "capslock" = {
             "y" = "@";
             "u" = "{";
             "i" = "+";
@@ -29,18 +28,6 @@
             "," = "%";
             "." = "#";
             "/" = "|";
-          };
-          "capslock" = {
-            "u" = "0";
-            "i" = "3";
-            "o" = "6";
-            "j" = "1";
-            "k" = "4";
-            "l" = "7";
-            ";" = "9";
-            "m" = "2";
-            "," = "5";
-            "." = "8";
           };
         };
       };
